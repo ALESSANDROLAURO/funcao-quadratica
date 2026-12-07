@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Função Quadrática f(x) = ax² + bx + c | Laboratório Visual Interativo</title>
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS E IDENTIDADE VISUAL ACADÊMICA (AZUL UFMT & VERDE PROFMAT)
+       ========================================================================== */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --primary-navy: #0f294a;
+      --primary-blue: #0284c7;
+      --primary-blue-light: #e0f2fe;
+      --accent-green: #059669;
+      --accent-green-light: #d1fae5;
+      --accent-amber: #d97706;
+      --accent-amber-light: #fef3c7;
+      --accent-red: #dc2626;
+      --accent-red-light: #fee2e2;
+      --accent-purple: #7c3aed;
+      --accent-purple-light: #ede9fe;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       CABEÇALHO INSTITUCIONAL / ACADÊMICO
+       ========================================================================== */
+    header {
+      background: linear-gradient(135deg, var(--primary-navy) 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 1.15rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 4px solid var(--accent-green);
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .header-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .header-badge {
+      background: rgba(5, 150, 105, 0.25);
+      border: 1px solid #34d399;
+      color: #ecfdf5;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* ==========================================================================
+       LAYOUT PRINCIPAL EM GRADE RESPONSIVA
+       ========================================================================== */
+    main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       ÁREA DO PLANO CARTESIANO (SVG)
+       ========================================================================== */
+    .canvas-card {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.2rem 0.35rem;
+    }
+
+    .legend-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .svg-wrapper {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 670px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg#cartesian-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    /* Animação para o eixo de simetria tracejado */
+    @keyframes symmetryFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .symmetry-line {
+      stroke-dasharray: 6 6;
+      animation: symmetryFlow 1.4s linear infinite;
+    }
+
+    /* Pulso suave nos pontos notáveis */
+    @keyframes pointPulse {
+      0%, 100% { r: 6.2; opacity: 1; }
+      50% { r: 8; opacity: 0.88; }
+    }
+
+    .notable-point {
+      animation: pointPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Badge flutuante dentro do gráfico quando Δ < 0 */
+    .no-roots-pill {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(254, 242, 242, 0.95);
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      display: none;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       PAINEL LATERAL DE CONTROLES E ANÁLISE MATEMÁTICA
+       ========================================================================== */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .panel-section {
+      padding: 1.15rem;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--primary-navy);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Caixa da Lei de Formação f(x) = ax² + bx + c */
+    .formula-display {
+      background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+      border: 2px solid #bae6fd;
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      text-align: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .formula-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.2rem;
+    }
+
+    .formula-equation {
+      font-family: var(--font-mono);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--primary-navy);
+    }
+
+    .coef-a { color: var(--primary-blue); }
+    .coef-b { color: var(--accent-purple); }
+    .coef-c { color: var(--accent-green); }
+
+    /* Banner de Concavidade */
+    .concavity-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+    }
+
+    .concav-up {
+      background: var(--primary-blue-light);
+      color: #075985;
+      border: 1px solid #7dd3fc;
+    }
+
+    .concav-down {
+      background: var(--accent-purple-light);
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+    }
+
+    .concav-degenerate {
+      background: var(--accent-amber-light);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    /* Sliders e Inputs Numéricos */
+    .control-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.38rem;
+    }
+
+    .control-header label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .number-input {
+      width: 76px;
+      padding: 0.3rem 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: right;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--primary-navy);
+      background: var(--bg-subtle);
+      transition: border-color 0.2s;
+    }
+
+    .number-input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      background: #ffffff;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary-blue);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].slider-b::-webkit-slider-thumb {
+      background: var(--accent-purple);
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.45);
+    }
+
+    input[type="range"].slider-c::-webkit-slider-thumb {
+      background: var(--accent-green);
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.45);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Botão de Animação Play/Pause */
+    .btn-animate {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-green) 100%);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-animate:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.32);
+    }
+
+    .btn-animate.playing {
+      background: linear-gradient(135deg, #d97706 0%, #dc2626 100%);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+    }
+
+    /* Grade de Casos Didáticos */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .btn-preset {
+      padding: 0.52rem 0.6rem;
+      background: var(--bg-subtle);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--primary-navy);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      line-height: 1.3;
+    }
+
+    .btn-preset:hover {
+      background: var(--primary-blue-light);
+      border-color: var(--primary-blue);
+      color: #0369a1;
+    }
+
+    .btn-preset small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       CARTÕES DE CÁLCULO PASSO A PASSO (DELTA, RAÍZES E VÉRTICE)
+       ========================================================================== */
+    .math-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .step-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 0 8px 8px 0;
+      padding: 0.7rem 0.85rem;
+    }
+
+    .step-box.roots-box {
+      border-left-color: var(--accent-red);
+    }
+
+    .step-box.vertex-box {
+      border-left-color: var(--accent-purple);
+    }
+
+    .step-box.y-axis-box {
+      border-left-color: var(--accent-green);
+    }
+
+    .step-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-navy);
+      margin-bottom: 0.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-content {
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      color: #334155;
+      line-height: 1.52;
+    }
+
+    .highlight-coord {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 0.08rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--primary-navy);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="header-container">
+      <div class="header-title-group">
+        <div class="header-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 4 5 Q 12 22 20 5"></path>
+            <line x1="2" y1="15" x2="22" y2="15" stroke="#93c5fd" stroke-width="1.4"></line>
+            <line x1="12" y1="2" x2="12" y2="22" stroke="#93c5fd" stroke-width="1.4"></line>
+            <circle cx="12" cy="13.5" r="2.2" fill="#ffffff"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1>Estudo Dinâmico da Função Quadrática: f(x) = ax² + bx + c</h1>
+          <p>Concavidade, Discriminante (Δ), Raízes (Bhaskara) e Coordenadas do Vértice</p>
+        </div>
+      </div>
+      <span class="header-badge">Matemática Interativa • SVG</span>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+    <!-- COLUNA ESQUERDA: PLANO CARTESIANO SVG -->
+    <section class="card canvas-card" aria-label="Plano Cartesiano Interativo">
+      <div class="canvas-toolbar">
+        <div class="legend-group">
+          <span class="legend-item">
+            <span class="dot" style="background: #0284c7;"></span> Parábola f(x)
+          </span>
+          <span class="legend-item">
+            <span class="dot" style="background: #7c3aed;"></span> Vértice V(xᵥ; yᵥ)
+          </span>
+          <span class="legend-item">
+            <span class="dot" style="background: #dc2626;"></span> Raízes (x₁, x₂)
+          </span>
+          <span class="legend-item">
+            <span class="dot" style="background: #059669;"></span> Eixo Y (0; c)
+          </span>
+          <span class="legend-item">
+            <span class="dot" style="background: #d97706;"></span> Eixo de Simetria
+          </span>
+        </div>
+      </div>
+
+      <div class="svg-wrapper">
+        <!-- Badge de aviso quando Δ < 0 -->
+        <div id="no-roots-badge" class="no-roots-pill">
+          Δ &lt; 0: A parábola não intercepta o eixo X (sem raízes reais)
+        </div>
+
+        <!-- ViewBox 600x600: centro (300, 300), escala 26px por unidade (-10 a 10 = 520px) -->
+        <svg id="cartesian-svg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gráfico da função quadrática no plano cartesiano de -10 a 10">
+          <defs>
+            <marker id="axis-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/>
+            </marker>
+            <clipPath id="plot-clip">
+              <rect x="24" y="24" width="552" height="552" rx="6"/>
+            </clipPath>
+          </defs>
+
+          <!-- Fundo branco -->
+          <rect x="0" y="0" width="600" height="600" fill="#ffffff"/>
+
+          <!-- Camada 1: Grade Cartesiana (-10 a 10) -->
+          <g id="grid-layer"></g>
+
+          <!-- Camada 2: Eixos X e Y -->
+          <g id="axes-layer">
+            <line x1="20" y1="300" x2="580" y2="300" stroke="#1e293b" stroke-width="2.2" marker-end="url(#axis-arrow)"/>
+            <line x1="300" y1="580" x2="300" y2="20" stroke="#1e293b" stroke-width="2.2" marker-end="url(#axis-arrow)"/>
+            <text x="583" y="290" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f294a">x</text>
+            <text x="310" y="22" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f294a">y</text>
+            <text x="286" y="316" font-family="monospace" font-size="12" font-weight="700" fill="#475569">0</text>
+          </g>
+
+          <!-- Camada 3: Curva da Parábola e Eixo de Simetria (com recorte) -->
+          <g clip-path="url(#plot-clip)">
+            <!-- Eixo de Simetria x = xv -->
+            <line id="symmetry-axis" x1="300" y1="24" x2="300" y2="576" stroke="#d97706" stroke-width="2" class="symmetry-line"/>
+
+            <!-- Projeções pontilhadas do Vértice aos eixos X e Y -->
+            <line id="vertex-proj-x" x1="300" y1="300" x2="300" y2="300" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <line id="vertex-proj-y" x1="300" y1="300" x2="300" y2="300" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+            <!-- Curva Vetorial da Parábola -->
+            <path id="parabola-path" d="" fill="none" stroke="#0284c7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Camada 4: Pontos Notáveis e Rótulos Dinâmicos -->
+          <g id="annotations-layer">
+            <!-- Rótulo do Eixo de Simetria no topo -->
+            <g id="symmetry-label-group">
+              <rect id="sym-bg" x="260" y="30" width="80" height="20" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/>
+              <text id="sym-text" x="300" y="44" font-family="monospace" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">xᵥ = 0,00</text>
+            </g>
+
+            <!-- Ponto de Corte no Eixo Y: (0, c) -->
+            <g id="y-intercept-group">
+              <circle id="y-intercept-point" cx="300" cy="300" r="6" fill="#059669" stroke="#ffffff" stroke-width="2"/>
+              <rect id="y-intercept-bg" x="210" y="289" width="76" height="21" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+              <text id="y-intercept-text" x="248" y="303" font-family="monospace" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">(0; 0,0)</text>
+            </g>
+
+            <!-- Raiz 1 (x1, 0) -->
+            <g id="root1-group">
+              <circle id="root1-point" cx="300" cy="300" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2" class="notable-point"/>
+              <rect id="root1-bg" x="250" y="310" width="88" height="21" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+              <text id="root1-text" x="294" y="324" font-family="monospace" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">x₁=0,00</text>
+            </g>
+
+            <!-- Raiz 2 (x2, 0) -->
+            <g id="root2-group">
+              <circle id="root2-point" cx="300" cy="300" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2" class="notable-point"/>
+              <rect id="root2-bg" x="310" y="310" width="88" height="21" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+              <text id="root2-text" x="354" y="324" font-family="monospace" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">x₂=0,00</text>
+            </g>
+
+            <!-- Ponto do Vértice V(xv, yv) -->
+            <g id="vertex-group">
+              <circle id="vertex-point" cx="300" cy="300" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2.4" class="notable-point"/>
+              <rect id="vertex-bg" x="240" y="260" width="136" height="23" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+              <text id="vertex-text" x="308" y="275" font-family="monospace" font-size="11.5" font-weight="700" fill="#5b21b6" text-anchor="middle">V(0,00; 0,00)</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- COLUNA DIREITA: CONTROLES E ANÁLISE ALGÉBRICA -->
+    <aside class="sidebar">
+      <!-- CARTÃO 1: LEI DE FORMAÇÃO E CONCAVIDADE -->
+      <section class="card panel-section" aria-label="Lei de Formação e Concavidade">
+        <div class="section-title">
+          <span>Lei de Formação</span>
+          <span style="font-family: var(--font-mono); color: var(--primary-blue);">f: ℝ → ℝ</span>
+        </div>
+
+        <div class="formula-display">
+          <div class="formula-label">Expressão Algébrica Atual</div>
+          <div class="formula-equation" id="formula-text">
+            f(x) = <span class="coef-a">1,0</span>x² - <span class="coef-b">4,0</span>x + <span class="coef-c">3,0</span>
+          </div>
+        </div>
+
+        <div id="concavity-box" class="concavity-banner concav-up">
+          <span id="concavity-title">∪ Concavidade para Cima (Mínimo)</span>
+          <span id="concavity-condition" style="font-family: var(--font-mono); font-size: 0.84rem;">a &gt; 0</span>
+        </div>
+      </section>
+
+      <!-- CARTÃO 2: CONTROLES DOS COEFICIENTES E ANIMAÇÃO -->
+      <section class="card panel-section" aria-label="Parâmetros e Animação">
+        <div class="section-title">
+          <span>Coeficientes da Parábola</span>
+          <span style="font-size: 0.74rem; color: var(--text-muted); text-transform: none;">Arraste ou digite</span>
+        </div>
+
+        <!-- Coeficiente a -->
+        <div class="control-group">
+          <div class="control-header">
+            <label for="input-a">Coeficiente <strong class="coef-a">a</strong> (concavidade / abertura):</label>
+            <input type="number" id="input-a" class="number-input" min="-4" max="4" step="0.1" value="1.0" aria-label="Valor de a">
+          </div>
+          <input type="range" id="slider-a" min="-4" max="4" step="0.1" value="1.0" aria-label="Controle deslizante de a">
+        </div>
+
+        <!-- Coeficiente b -->
+        <div class="control-group">
+          <div class="control-header">
+            <label for="input-b">Coeficiente <strong class="coef-b">b</strong> (inclinação no eixo Y):</label>
+            <input type="number" id="input-b" class="number-input" min="-8" max="8" step="0.2" value="-4.0" aria-label="Valor de b">
+          </div>
+          <input type="range" id="slider-b" class="slider-b" min="-8" max="8" step="0.2" value="-4.0" aria-label="Controle deslizante de b">
+        </div>
+
+        <!-- Coeficiente c -->
+        <div class="control-group">
+          <div class="control-header">
+            <label for="input-c">Coeficiente <strong class="coef-c">c</strong> (corte no eixo Y):</label>
+            <input type="number" id="input-c" class="number-input" min="-8" max="8" step="0.5" value="3.0" aria-label="Valor de c">
+          </div>
+          <input type="range" id="slider-c" class="slider-c" min="-8" max="8" step="0.5" value="3.0" aria-label="Controle deslizante de c">
+        </div>
+
+        <!-- Botão Animar Variação (Play/Pause) -->
+        <button type="button" id="btn-animate" class="btn-animate" aria-pressed="false">
+          <span id="btn-animate-icon">▶</span>
+          <span id="btn-animate-text">Animar Variação (Concavidade)</span>
+        </button>
+
+        <!-- Botões de Casos Didáticos -->
+        <div class="presets-grid" role="group" aria-label="Casos Didáticos da Função Quadrática">
+          <button type="button" class="btn-preset" data-a="1.0" data-b="-4.0" data-c="3.0">
+            ∪ Concavidade p/ Cima
+            <small>a &gt; 0, Δ &gt; 0 (2 raízes)</small>
+          </button>
+          <button type="button" class="btn-preset" data-a="-1.0" data-b="2.0" data-c="3.0">
+            ∩ Concavidade p/ Baixo
+            <small>a &lt; 0, Δ &gt; 0 (Máximo)</small>
+          </button>
+          <button type="button" class="btn-preset" data-a="1.0" data-b="-4.0" data-c="4.0">
+            🎯 Raiz Dupla (Tangente)
+            <small>Δ = 0 (Vértice no eixo X)</small>
+          </button>
+          <button type="button" class="btn-preset" data-a="1.0" data-b="-2.0" data-c="3.0">
+            🚫 Sem Raízes Reais
+            <small>Δ &lt; 0 (Acima do eixo X)</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- CARTÃO 3: CÁLCULOS PASSO A PASSO -->
+      <section class="card panel-section" aria-label="Cálculos Passo a Passo">
+        <div class="section-title">
+          <span>Análise Algébrica &amp; Pontos Notáveis</span>
+        </div>
+
+        <div class="math-steps">
+          <!-- 1. Discriminante Δ -->
+          <div class="step-box">
+            <div class="step-title">
+              <span>1. Discriminante (Δ = b² - 4ac)</span>
+              <span id="delta-badge" style="color: var(--accent-amber);">Δ &gt; 0</span>
+            </div>
+            <div class="step-content" id="delta-calculation">
+              Δ = (-4,0)² - 4·(1,0)·(3,0) = <strong>4,00</strong><br>
+              Classificação: <strong>Duas raízes reais distintas</strong>
+            </div>
+          </div>
+
+          <!-- 2. Raízes / Fórmula de Bhaskara -->
+          <div class="step-box roots-box">
+            <div class="step-title">
+              <span>2. Raízes / Zeros (Bhaskara)</span>
+              <span style="color: var(--accent-red);">f(x) = 0</span>
+            </div>
+            <div class="step-content" id="roots-calculation">
+              x = (4,0 ± √4,00) / 2,0<br>
+              x₁ = <span class="highlight-coord">1,00</span> &nbsp;|&nbsp; x₂ = <span class="highlight-coord">3,00</span>
+            </div>
+          </div>
+
+          <!-- 3. Coordenadas do Vértice e Imagem -->
+          <div class="step-box vertex-box">
+            <div class="step-title">
+              <span>3. Coordenadas do Vértice V(xᵥ; yᵥ)</span>
+              <span id="vertex-type-tag" style="color: var(--accent-purple);">Mínimo</span>
+            </div>
+            <div class="step-content" id="vertex-calculation">
+              xᵥ = -b / 2a = <strong>2,00</strong> &nbsp;|&nbsp; yᵥ = -Δ / 4a = <strong>-1,00</strong><br>
+              Vértice: <span class="highlight-coord">V(2,00; -1,00)</span> &nbsp;•&nbsp; Im(f) = [-1,00; +∞)
+            </div>
+          </div>
+
+          <!-- 4. Intersecção no Eixo Y -->
+          <div class="step-box y-axis-box">
+            <div class="step-title">
+              <span>4. Intersecção no Eixo Y (x = 0)</span>
+              <span style="color: var(--accent-green);">(0; c)</span>
+            </div>
+            <div class="step-content" id="y-calculation">
+              f(0) = c = <strong>3,0</strong> &nbsp;⇒&nbsp; Ponto <span class="highlight-coord">(0; 3,0)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    Laboratório Interativo de Matemática • Visualização Vetorial em SVG Puro
+  </footer>
+
+  <!-- ==========================================================================
+       LÓGICA MATEMÁTICA E RENDERIZAÇÃO SVG (JAVASCRIPT PURO)
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Constantes do Sistema de Coordenadas SVG (-10 a 10 em 520px, centro 300,300)
+      const CENTER = 300;
+      const SCALE = 26;
+      const MIN_COORD = -10;
+      const MAX_COORD = 10;
+
+      // Estado da Aplicação
+      const state = {
+        a: 1.0,
+        b: -4.0,
+        c: 3.0,
+        isAnimating: false,
+        animPhase: 0,
+        lastTimestamp: null,
+        rafId: null
+      };
+
+      // Referências DOM / SVG
+      const el = {
+        gridLayer: document.getElementById('grid-layer'),
+        parabolaPath: document.getElementById('parabola-path'),
+        symmetryAxis: document.getElementById('symmetry-axis'),
+        symmetryLabelGroup: document.getElementById('symmetry-label-group'),
+        symBg: document.getElementById('sym-bg'),
+        symText: document.getElementById('sym-text'),
+        vertexProjX: document.getElementById('vertex-proj-x'),
+        vertexProjY: document.getElementById('vertex-proj-y'),
+        noRootsBadge: document.getElementById('no-roots-badge'),
+        // Corte Y
+        yPoint: document.getElementById('y-intercept-point'),
+        yBg: document.getElementById('y-intercept-bg'),
+        yText: document.getElementById('y-intercept-text'),
+        // Raízes
+        root1Group: document.getElementById('root1-group'),
+        root1Point: document.getElementById('root1-point'),
+        root1Bg: document.getElementById('root1-bg'),
+        root1Text: document.getElementById('root1-text'),
+        root2Group: document.getElementById('root2-group'),
+        root2Point: document.getElementById('root2-point'),
+        root2Bg: document.getElementById('root2-bg'),
+        root2Text: document.getElementById('root2-text'),
+        // Vértice
+        vertexGroup: document.getElementById('vertex-group'),
+        vertexPoint: document.getElementById('vertex-point'),
+        vertexBg: document.getElementById('vertex-bg'),
+        vertexText: document.getElementById('vertex-text'),
+        // Controles
+        sliderA: document.getElementById('slider-a'),
+        inputA: document.getElementById('input-a'),
+        sliderB: document.getElementById('slider-b'),
+        inputB: document.getElementById('input-b'),
+        sliderC: document.getElementById('slider-c'),
+        inputC: document.getElementById('input-c'),
+        btnAnimate: document.getElementById('btn-animate'),
+        btnAnimateIcon: document.getElementById('btn-animate-icon'),
+        btnAnimateText: document.getElementById('btn-animate-text'),
+        presetButtons: document.querySelectorAll('.btn-preset'),
+        // Painel Algébrico
+        formulaText: document.getElementById('formula-text'),
+        concavityBox: document.getElementById('concavity-box'),
+        concavityTitle: document.getElementById('concavity-title'),
+        concavityCondition: document.getElementById('concavity-condition'),
+        deltaBadge: document.getElementById('delta-badge'),
+        deltaCalc: document.getElementById('delta-calculation'),
+        rootsCalc: document.getElementById('roots-calculation'),
+        vertexTypeTag: document.getElementById('vertex-type-tag'),
+        vertexCalc: document.getElementById('vertex-calculation'),
+        yCalc: document.getElementById('y-calculation')
+      };
+
+      function toSvgX(x) {
+        return CENTER + x * SCALE;
+      }
+
+      function toSvgY(y) {
+        return CENTER - y * SCALE;
+      }
+
+      function formatNum(num, decimals = 1) {
+        const clean = Math.abs(num) < 1e-9 ? 0 : num;
+        return clean.toFixed(decimals).replace('.', ',');
+      }
+
+      // ========================================================================
+      // 1. CONSTRUÇÃO DA GRADE CARTESIANA (-10 a 10)
+      // ========================================================================
+      function buildCartesianGrid() {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const fragment = document.createDocumentFragment();
+
+        for (let i = MIN_COORD; i <= MAX_COORD; i++) {
+          const pos = toSvgX(i);
+          const isMajor = (i % 5 === 0);
+          const strokeColor = isMajor ? '#cbd5e1' : '#e2e8f0';
+          const strokeWidth = isMajor ? '1.2' : '0.8';
+
+          if (i !== 0) {
+            // Linha Vertical
+            const vLine = document.createElementNS(svgNS, 'line');
+            vLine.setAttribute('x1', pos);
+            vLine.setAttribute('y1', toSvgY(MAX_COORD));
+            vLine.setAttribute('x2', pos);
+            vLine.setAttribute('y2', toSvgY(MIN_COORD));
+            vLine.setAttribute('stroke', strokeColor);
+            vLine.setAttribute('stroke-width', strokeWidth);
+            fragment.appendChild(vLine);
+
+            // Tick Eixo X
+            const xTick = document.createElementNS(svgNS, 'line');
+            xTick.setAttribute('x1', pos);
+            xTick.setAttribute('y1', CENTER - 4);
+            xTick.setAttribute('x2', pos);
+            xTick.setAttribute('y2', CENTER + 4);
+            xTick.setAttribute('stroke', '#334155');
+            xTick.setAttribute('stroke-width', '1.3');
+            fragment.appendChild(xTick);
+
+            // Número Eixo X
+            const xLabel = document.createElementNS(svgNS, 'text');
+            xLabel.setAttribute('x', pos);
+            xLabel.setAttribute('y', CENTER + 17);
+            xLabel.setAttribute('font-family', 'monospace');
+            xLabel.setAttribute('font-size', '10.5');
+            xLabel.setAttribute('font-weight', isMajor ? '700' : '500');
+            xLabel.setAttribute('fill', '#475569');
+            xLabel.setAttribute('text-anchor', 'middle');
+            xLabel.textContent = i;
+            fragment.appendChild(xLabel);
+
+            // Linha Horizontal
+            const posY = toSvgY(i);
+            const hLine = document.createElementNS(svgNS, 'line');
+            hLine.setAttribute('x1', toSvgX(MIN_COORD));
+            hLine.setAttribute('y1', posY);
+            hLine.setAttribute('x2', toSvgX(MAX_COORD));
+            hLine.setAttribute('y2', posY);
+            hLine.setAttribute('stroke', strokeColor);
+            hLine.setAttribute('stroke-width', strokeWidth);
+            fragment.appendChild(hLine);
+
+            // Tick Eixo Y
+            const yTick = document.createElementNS(svgNS, 'line');
+            yTick.setAttribute('x1', CENTER - 4);
+            yTick.setAttribute('y1', posY);
+            yTick.setAttribute('x2', CENTER + 4);
+            yTick.setAttribute('y2', posY);
+            yTick.setAttribute('stroke', '#334155');
+            yTick.setAttribute('stroke-width', '1.3');
+            fragment.appendChild(yTick);
+
+            // Número Eixo Y
+            const yLabel = document.createElementNS(svgNS, 'text');
+            yLabel.setAttribute('x', CENTER - 9);
+            yLabel.setAttribute('y', posY + 3.5);
+            yLabel.setAttribute('font-family', 'monospace');
+            yLabel.setAttribute('font-size', '10.5');
+            yLabel.setAttribute('font-weight', isMajor ? '700' : '500');
+            yLabel.setAttribute('fill', '#475569');
+            yLabel.setAttribute('text-anchor', 'end');
+            yLabel.textContent = i;
+            fragment.appendChild(yLabel);
+          }
+        }
+
+        el.gridLayer.appendChild(fragment);
+      }
+
+      // ========================================================================
+      // 2. RENDERIZAÇÃO DA PARÁBOLA, PONTOS NOTÁVEIS E ANÁLISE ALGÉBRICA
+      // ========================================================================
+      function render() {
+        const a = Math.round(state.a * 10) / 10;
+        const b = Math.round(state.b * 10) / 10;
+        const c = Math.round(state.c * 10) / 10;
+
+        // --- A. Construção da Curva Vetorial f(x) = ax² + bx + c ---
+        // Amostragem fina de x = -11.5 até 11.5 (passo 0.1) para suavidade perfeita
+        let pathData = '';
+        const xStart = -11.5;
+        const xEnd = 11.5;
+        const step = 0.1;
+
+        for (let x = xStart; x <= xEnd + 1e-6; x += step) {
+          const y = a * x * x + b * x + c;
+          // Limita valores extremos de y para evitar overflow numérico no SVG
+          const clampedY = Math.max(-25, Math.min(25, y));
+          const px = toSvgX(x).toFixed(2);
+          const py = toSvgY(clampedY).toFixed(2);
+          pathData += (pathData === '' ? `M ${px} ${py}` : ` L ${px} ${py}`);
+        }
+        el.parabolaPath.setAttribute('d', pathData);
+
+        // --- B. Ponto de Corte no Eixo Y: (0, c) ---
+        const svgYc = toSvgY(c);
+        el.yPoint.setAttribute('cx', CENTER);
+        el.yPoint.setAttribute('cy', svgYc);
+
+        const yStr = `(0; ${formatNum(c, 1)})`;
+        const yBoxW = Math.max(74, yStr.length * 7.5 + 12);
+        const yBoxX = CENTER - yBoxW - 12;
+        const yBoxY = Math.min(Math.max(svgYc - 10, 26), 554);
+
+        el.yBg.setAttribute('x', yBoxX);
+        el.yBg.setAttribute('y', yBoxY);
+        el.yBg.setAttribute('width', yBoxW);
+        el.yText.setAttribute('x', yBoxX + yBoxW / 2);
+        el.yText.setAttribute('y', yBoxY + 14.5);
+        el.yText.textContent = yStr;
+
+        // --- C. Caso Degenerado (a = 0 -> Função Afim) vs Função Quadrática (a != 0) ---
+        if (Math.abs(a) < 0.05) {
+          // Oculta elementos exclusivos da parábola (vértice, eixo de simetria)
+          el.symmetryAxis.style.display = 'none';
+          el.symmetryLabelGroup.style.display = 'none';
+          el.vertexGroup.style.display = 'none';
+          el.vertexProjX.style.display = 'none';
+          el.vertexProjY.style.display = 'none';
+          el.noRootsBadge.style.display = 'none';
+
+          // Se b != 0, mostra a única raiz da reta bx + c = 0
+          if (Math.abs(b) >= 0.05) {
+            const linRoot = -c / b;
+            const svgRx = toSvgX(linRoot);
+            if (svgRx >= 20 && svgRx <= 580) {
+              el.root1Group.style.display = 'inline';
+              el.root1Point.setAttribute('cx', svgRx);
+              el.root1Point.setAttribute('cy', CENTER);
+              const rStr = `x=${formatNum(linRoot, 2)}`;
+              const rW = Math.max(78, rStr.length * 7.5 + 12);
+              const rX = Math.min(Math.max(svgRx - rW / 2, 24), 576 - rW);
+              el.root1Bg.setAttribute('x', rX);
+              el.root1Bg.setAttribute('y', CENTER + 22);
+              el.root1Bg.setAttribute('width', rW);
+              el.root1Text.setAttribute('x', rX + rW / 2);
+              el.root1Text.setAttribute('y', CENTER + 36);
+              el.root1Text.textContent = rStr;
+            } else {
+              el.root1Group.style.display = 'none';
+            }
+          } else {
+            el.root1Group.style.display = 'none';
+          }
+          el.root2Group.style.display = 'none';
+
+          updateDegenerateSidebar(b, c);
+          return;
+        }
+
+        // --- D. Cálculos da Função Quadrática (a != 0) ---
+        const delta = b * b - 4 * a * c;
+        const xv = -b / (2 * a);
+        const yv = -delta / (4 * a);
+
+        const svgXv = toSvgX(xv);
+        const svgYv = toSvgY(yv);
+
+        // 1) Eixo de Simetria (x = xv)
+        if (svgXv >= 24 && svgXv <= 576) {
+          el.symmetryAxis.style.display = 'inline';
+          el.symmetryLabelGroup.style.display = 'inline';
+          el.symmetryAxis.setAttribute('x1', svgXv);
+          el.symmetryAxis.setAttribute('x2', svgXv);
+
+          const symStr = `xᵥ=${formatNum(xv, 2)}`;
+          const symW = Math.max(76, symStr.length * 7.3 + 12);
+          const symX = Math.min(Math.max(svgXv - symW / 2, 26), 574 - symW);
+          el.symBg.setAttribute('x', symX);
+          el.symBg.setAttribute('y', 28);
+          el.symBg.setAttribute('width', symW);
+          el.symText.setAttribute('x', symX + symW / 2);
+          el.symText.setAttribute('y', 42);
+          el.symText.textContent = symStr;
+        } else {
+          el.symmetryAxis.style.display = 'none';
+          el.symmetryLabelGroup.style.display = 'none';
+        }
+
+        // 2) Ponto do Vértice V(xv, yv) e suas projeções
+        if (svgXv >= 20 && svgXv <= 580 && svgYv >= 20 && svgYv <= 580) {
+          el.vertexGroup.style.display = 'inline';
+          el.vertexProjX.style.display = 'inline';
+          el.vertexProjY.style.display = 'inline';
+
+          el.vertexPoint.setAttribute('cx', svgXv);
+          el.vertexPoint.setAttribute('cy', svgYv);
+
+          // Linhas tracejadas de projeção até os eixos X e Y
+          el.vertexProjX.setAttribute('x1', svgXv);
+          el.vertexProjX.setAttribute('y1', svgYv);
+          el.vertexProjX.setAttribute('x2', svgXv);
+          el.vertexProjX.setAttribute('y2', CENTER);
+
+          el.vertexProjY.setAttribute('x1', svgXv);
+          el.vertexProjY.setAttribute('y1', svgYv);
+          el.vertexProjY.setAttribute('x2', CENTER);
+          el.vertexProjY.setAttribute('y2', svgYv);
+
+          const vTypeLabel = a > 0 ? 'Mín' : 'Máx';
+          const vStr = `${vTypeLabel} V(${formatNum(xv, 2)}; ${formatNum(yv, 2)})`;
+          const vW = Math.max(134, vStr.length * 7.3 + 14);
+          let vBoxX = svgXv - vW / 2;
+          vBoxX = Math.min(Math.max(vBoxX, 24), 576 - vW);
+
+          // Posiciona o rótulo abaixo do vértice se concavidade p/ cima, ou acima se p/ baixo
+          let vBoxY = (a > 0) ? svgYv + 13 : svgYv - 35;
+          vBoxY = Math.min(Math.max(vBoxY, 26), 550);
+
+          el.vertexBg.setAttribute('x', vBoxX);
+          el.vertexBg.setAttribute('y', vBoxY);
+          el.vertexBg.setAttribute('width', vW);
+          el.vertexText.setAttribute('x', vBoxX + vW / 2);
+          el.vertexText.setAttribute('y', vBoxY + 15.5);
+          el.vertexText.textContent = vStr;
+        } else {
+          el.vertexGroup.style.display = 'none';
+          el.vertexProjX.style.display = 'none';
+          el.vertexProjY.style.display = 'none';
+        }
+
+        // 3) Raízes / Zeros da Função (x1 e x2)
+        const EPSILON_DELTA = 1e-4;
+        if (delta > EPSILON_DELTA) {
+          // Duas raízes reais distintas
+          el.noRootsBadge.style.display = 'none';
+          const sqrtDelta = Math.sqrt(delta);
+          const rA = (-b - sqrtDelta) / (2 * a);
+          const rB = (-b + sqrtDelta) / (2 * a);
+          const x1 = Math.min(rA, rB);
+          const x2 = Math.max(rA, rB);
+
+          positionRootMarker(el.root1Group, el.root1Point, el.root1Bg, el.root1Text, x1, 'x₁', a, true);
+          positionRootMarker(el.root2Group, el.root2Point, el.root2Bg, el.root2Text, x2, 'x₂', a, false);
+        } else if (Math.abs(delta) <= EPSILON_DELTA) {
+          // Raiz dupla (Δ = 0)
+          el.noRootsBadge.style.display = 'none';
+          const xDouble = xv;
+          positionRootMarker(el.root1Group, el.root1Point, el.root1Bg, el.root1Text, xDouble, 'x₁=x₂', a, true);
+          el.root2Group.style.display = 'none';
+        } else {
+          // Nenhuma raiz real (Δ < 0)
+          el.root1Group.style.display = 'none';
+          el.root2Group.style.display = 'none';
+          el.noRootsBadge.style.display = 'block';
+        }
+
+        // Atualiza o painel lateral com os passos algébricos
+        updateQuadraticSidebar(a, b, c, delta, xv, yv);
+      }
+
+      function positionRootMarker(group, point, bg, textEl, rootVal, prefix, a, isLeftRoot) {
+        const svgRx = toSvgX(rootVal);
+        if (svgRx < 20 || svgRx > 580) {
+          group.style.display = 'none';
+          return;
+        }
+        group.style.display = 'inline';
+        point.setAttribute('cx', svgRx);
+        point.setAttribute('cy', CENTER);
+
+        const labelStr = `${prefix}=${formatNum(rootVal, 2)}`;
+        const boxW = Math.max(82, labelStr.length * 7.4 + 12);
+
+        // Desloca levemente para esquerda/direita para evitar sobreposição quando raízes estão próximas
+        let boxX = isLeftRoot ? svgRx - boxW * 0.72 : svgRx - boxW * 0.28;
+        boxX = Math.min(Math.max(boxX, 24), 576 - boxW);
+
+        // Coloca rótulo das raízes no lado oposto ao vértice quando possível
+        const boxY = (a > 0) ? CENTER - 34 : CENTER + 22;
+
+        bg.setAttribute('x', boxX);
+        bg.setAttribute('y', boxY);
+        bg.setAttribute('width', boxW);
+        textEl.setAttribute('x', boxX + boxW / 2);
+        textEl.setAttribute('y', boxY + 14.5);
+        textEl.textContent = labelStr;
+      }
+
+      // ========================================================================
+      // 3. ATUALIZAÇÃO DO PAINEL ALGÉBRICO LATERAL
+      // ========================================================================
+      function formatEquationHtml(a, b, c) {
+        const aStr = formatNum(a, 1);
+        const signB = b >= 0 ? '+' : '-';
+        const bAbs = formatNum(Math.abs(b), 1);
+        const signC = c >= 0 ? '+' : '-';
+        const cAbs = formatNum(Math.abs(c), 1);
+
+        return `f(x) = <span class="coef-a">${aStr}</span>x² ${signB} <span class="coef-b">${bAbs}</span>x ${signC} <span class="coef-c">${cAbs}</span>`;
+      }
+
+      function updateQuadraticSidebar(a, b, c, delta, xv, yv) {
+        el.formulaText.innerHTML = formatEquationHtml(a, b, c);
+
+        // Banner de Concavidade
+        el.concavityBox.classList.remove('concav-up', 'concav-down', 'concav-degenerate');
+        if (a > 0) {
+          el.concavityBox.classList.add('concav-up');
+          el.concavityTitle.textContent = '∪ Concavidade para Cima (Mínimo)';
+          el.concavityCondition.textContent = `a = ${formatNum(a, 1)} > 0`;
+          el.vertexTypeTag.textContent = 'Ponto de Mínimo';
+        } else {
+          el.concavityBox.classList.add('concav-down');
+          el.concavityTitle.textContent = '∩ Concavidade para Baixo (Máximo)';
+          el.concavityCondition.textContent = `a = ${formatNum(a, 1)} < 0`;
+          el.vertexTypeTag.textContent = 'Ponto de Máximo';
+        }
+
+        // Passo 1: Discriminante Δ
+        const aStr = formatNum(a, 1);
+        const bStr = formatNum(b, 1);
+        const cStr = formatNum(c, 1);
+        const deltaStr = formatNum(delta, 2);
+        const EPS = 1e-4;
+
+        let deltaClassText = '';
+        if (delta > EPS) {
+          el.deltaBadge.textContent = 'Δ > 0';
+          el.deltaBadge.style.color = '#059669';
+          deltaClassText = 'Duas raízes reais distintas';
+        } else if (Math.abs(delta) <= EPS) {
+          el.deltaBadge.textContent = 'Δ = 0';
+          el.deltaBadge.style.color = '#d97706';
+          deltaClassText = 'Uma raiz real dupla (tangente ao eixo X)';
+        } else {
+          el.deltaBadge.textContent = 'Δ < 0';
+          el.deltaBadge.style.color = '#dc2626';
+          deltaClassText = 'Nenhuma raiz real (Δ negativo)';
+        }
+
+        el.deltaCalc.innerHTML = `
+          Δ = (${bStr})² - 4·(${aStr})·(${cStr}) = <strong>${deltaStr}</strong><br>
+          Situação: <strong>${deltaClassText}</strong>
+        `;
+
+        // Passo 2: Raízes (Bhaskara)
+        const oppB = formatNum(-b, 1);
+        const twoA = formatNum(2 * a, 1);
+
+        if (delta > EPS) {
+          const sqrtD = Math.sqrt(delta);
+          const r1 = (-b - sqrtD) / (2 * a);
+          const r2 = (-b + sqrtD) / (2 * a);
+          const x1 = Math.min(r1, r2);
+          const x2 = Math.max(r1, r2);
+
+          el.rootsCalc.innerHTML = `
+            x = [${oppB} ± √(${deltaStr})] / (${twoA})<br>
+            x₁ = <span class="highlight-coord">${formatNum(x1, 2)}</span> &nbsp;|&nbsp; x₂ = <span class="highlight-coord">${formatNum(x2, 2)}</span>
+          `;
+        } else if (Math.abs(delta) <= EPS) {
+          el.rootsCalc.innerHTML = `
+            x = ${oppB} / (${twoA}) (pois √Δ = 0)<br>
+            Raiz dupla: <span class="highlight-coord">x₁ = x₂ = ${formatNum(xv, 2)}</span>
+          `;
+        } else {
+          el.rootsCalc.innerHTML = `
+            x = [${oppB} ± √(${deltaStr})] / (${twoA})<br>
+            <strong style="color: #dc2626;">Não existem raízes reais (x ∉ ℝ)</strong>
+          `;
+        }
+
+        // Passo 3: Vértice e Conjunto Imagem
+        const xvStr = formatNum(xv, 2);
+        const yvStr = formatNum(yv, 2);
+        const imageStr = (a > 0) ? `[${yvStr}; +∞)` : `(-∞; ${yvStr}]`;
+
+        el.vertexCalc.innerHTML = `
+          xᵥ = -(${bStr})/(2·${aStr}) = <strong>${xvStr}</strong> &nbsp;|&nbsp; yᵥ = -(${deltaStr})/(4·${aStr}) = <strong>${yvStr}</strong><br>
+          Vértice: <span class="highlight-coord">V(${xvStr}; ${yvStr})</span> &nbsp;•&nbsp; Im(f) = ${imageStr}
+        `;
+
+        // Passo 4: Corte no Eixo Y
+        el.yCalc.innerHTML = `
+          f(0) = c = <strong>${cStr}</strong> &nbsp;⇒&nbsp; Corte no eixo Y: <span class="highlight-coord">(0; ${cStr})</span>
+        `;
+      }
+
+      function updateDegenerateSidebar(b, c) {
+        el.formulaText.innerHTML = formatEquationHtml(0, b, c);
+        el.concavityBox.classList.remove('concav-up', 'concav-down', 'concav-degenerate');
+        el.concavityBox.classList.add('concav-degenerate');
+        el.concavityTitle.textContent = '⚠️ Caso Degenerado: Função Afim (Reta)';
+        el.concavityCondition.textContent = 'a = 0';
+
+        el.deltaBadge.textContent = 'a = 0';
+        el.deltaBadge.style.color = '#d97706';
+        el.deltaCalc.innerHTML = `
+          Quando <strong>a = 0</strong>, o termo quadrático desaparece.<br>
+          A lei reduz-se a <strong>f(x) = ${formatNum(b, 1)}x + ${formatNum(c, 1)}</strong> (1º grau).
+        `;
+
+        if (Math.abs(b) >= 0.05) {
+          const root = -c / b;
+          el.rootsCalc.innerHTML = `
+            ${formatNum(b, 1)}x + ${formatNum(c, 1)} = 0 &nbsp;⇒&nbsp; Raiz única: <span class="highlight-coord">x = ${formatNum(root, 2)}</span>
+          `;
+        } else {
+          el.rootsCalc.innerHTML = `Função constante horizontal (sem vértice parabólico).`;
+        }
+
+        el.vertexTypeTag.textContent = 'Inexistente';
+        el.vertexCalc.innerHTML = `Uma reta não possui vértice nem concavidade.`;
+        el.yCalc.innerHTML = `f(0) = c = <strong>${formatNum(c, 1)}</strong> &nbsp;⇒&nbsp; Ponto <span class="highlight-coord">(0; ${formatNum(c, 1)})</span>`;
+      }
+
+      // ========================================================================
+      // 4. CONTROLES INTERATIVOS E ANIMAÇÃO CONTÍNUA
+      // ========================================================================
+      function setCoefficients(newA, newB, newC) {
+        const clampedA = Math.min(4, Math.max(-4, newA));
+        const clampedB = Math.min(8, Math.max(-8, newB));
+        const clampedC = Math.min(8, Math.max(-8, newC));
+
+        state.a = Math.round(clampedA * 10) / 10;
+        state.b = Math.round(clampedB * 10) / 10;
+        state.c = Math.round(clampedC * 10) / 10;
+
+        el.sliderA.value = state.a;
+        el.inputA.value = state.a.toFixed(1);
+        el.sliderB.value = state.b;
+        el.inputB.value = state.b.toFixed(1);
+        el.sliderC.value = state.c;
+        el.inputC.value = state.c.toFixed(1);
+
+        render();
+      }
+
+      function stopAnimation() {
+        if (!state.isAnimating) return;
+        state.isAnimating = false;
+        state.lastTimestamp = null;
+        if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+        el.btnAnimate.classList.remove('playing');
+        el.btnAnimate.setAttribute('aria-pressed', 'false');
+        el.btnAnimateIcon.textContent = '▶';
+        el.btnAnimateText.textContent = 'Animar Variação (Concavidade)';
+      }
+
+      function animationLoop(timestamp) {
+        if (!state.isAnimating) return;
+        if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+
+        const dt = (timestamp - state.lastTimestamp) / 1000;
+        state.lastTimestamp = timestamp;
+        state.animPhase += dt * 1.1;
+
+        // Oscila 'a' entre -2.5 e +2.5 para mostrar a inversão da concavidade ao vivo,
+        // enquanto 'b' e 'c' variam suavemente mantendo raízes e vértices visíveis no quadro
+        const nextA = 2.4 * Math.cos(state.animPhase);
+        const nextB = -2.5 * Math.sin(state.animPhase * 0.7);
+        const nextC = 2.0 * Math.cos(state.animPhase * 0.5);
+
+        setCoefficients(nextA, nextB, nextC);
+        state.rafId = requestAnimationFrame(animationLoop);
+      }
+
+      function toggleAnimation() {
+        if (state.isAnimating) {
+          stopAnimation();
+        } else {
+          state.isAnimating = true;
+          state.lastTimestamp = null;
+          el.btnAnimate.classList.add('playing');
+          el.btnAnimate.setAttribute('aria-pressed', 'true');
+          el.btnAnimateIcon.textContent = '⏸';
+          el.btnAnimateText.textContent = 'Pausar Animação';
+          state.rafId = requestAnimationFrame(animationLoop);
+        }
+      }
+
+      // Listeners Sliders & Inputs
+      el.sliderA.addEventListener('input', function () {
+        stopAnimation();
+        setCoefficients(parseFloat(this.value), state.b, state.c);
+      });
+      el.inputA.addEventListener('change', function () {
+        stopAnimation();
+        const val = parseFloat(this.value);
+        setCoefficients(isNaN(val) ? 1 : val, state.b, state.c);
+      });
+
+      el.sliderB.addEventListener('input', function () {
+        stopAnimation();
+        setCoefficients(state.a, parseFloat(this.value), state.c);
+      });
+      el.inputB.addEventListener('change', function () {
+        stopAnimation();
+        const val = parseFloat(this.value);
+        setCoefficients(state.a, isNaN(val) ? 0 : val, state.c);
+      });
+
+      el.sliderC.addEventListener('input', function () {
+        stopAnimation();
+        setCoefficients(state.a, state.b, parseFloat(this.value));
+      });
+      el.inputC.addEventListener('change', function () {
+        stopAnimation();
+        const val = parseFloat(this.value);
+        setCoefficients(state.a, state.b, isNaN(val) ? 0 : val);
+      });
+
+      el.btnAnimate.addEventListener('click', toggleAnimation);
+
+      el.presetButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stopAnimation();
+          const pA = parseFloat(this.getAttribute('data-a'));
+          const pB = parseFloat(this.getAttribute('data-b'));
+          const pC = parseFloat(this.getAttribute('data-c'));
+          setCoefficients(pA, pB, pC);
+        });
+      });
+
+      // Inicialização com f(x) = x² - 4x + 3 (concavidade p/ cima, raízes 1 e 3, vértice (2, -1))
+      buildCartesianGrid();
+      setCoefficients(1.0, -4.0, 3.0);
+    })();
+  </script>
+</body>
+</html>
